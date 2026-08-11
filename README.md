@@ -1,181 +1,49 @@
----
-publishDate: 2026-05-22
+# VigilLift — Elevator Safety Monitoring System
 
-title: VigilLift
+A real-time elevator safety monitoring system built on the MYOSA ESP32 platform. VigilLift uses multi-sensor fusion to detect dangerous elevator conditions — free fall, sudden stops, door obstructions and abnormal vibration — and streams live telemetry to a web dashboard for monitoring and predictive maintenance. Developed for the **MYOSA 5.0 innovation event** (IEEE Sensors Council affiliated).
 
-excerpt: AI-powered smart elevator safety monitoring system using MYOSA ESP32 and intelligent sensor fusion.
+## Problem
 
-image: vigillift/setup.jpeg
+Elevator faults often go undetected until failure. Mechanical issues such as free-fall events, abrupt braking, door obstructions and progressive vibration usually give measurable early warning signals, but conventional elevators expose none of this data. VigilLift adds a low-cost sensor node that makes these signals observable in real time.
 
-tags:
-- iot
-- esp32
-- safety
-- elevator
-- myosa
----
+## How it works
 
-> Smart AI-powered elevator emergency monitoring platform.
+The ESP32 node samples three sensors continuously and applies threshold and pattern logic to classify the elevator's state, then pushes the results to a live dashboard over Wi-Fi.
 
----
+| Condition | Detected using | Signal |
+| --- | --- | --- |
+| Free fall | MPU6050 accelerometer | Sustained downward acceleration toward 0 g |
+| Sudden stop | MPU6050 accelerometer | Sharp deceleration spike |
+| Door obstruction | APDS9960 proximity | Object within proximity threshold |
+| Irregular vibration | MPU6050 gyro / accel | Abnormal vibration pattern over time |
+| Altitude / floor motion | BMP180 barometric | Pressure-derived altitude change |
 
-# Overview
+## Sensors and hardware
 
-VigilLift is a smart elevator safety monitoring platform developed using the MYOSA ESP32 ecosystem.
+ESP32 (MYOSA ecosystem) as controller and Wi-Fi, MPU6050 6-axis accelerometer and gyroscope, BMP180 barometric pressure and altitude sensor, APDS9960 proximity sensor, and an SSD1306 OLED for on-device status.
 
-The system continuously monitors:
-- acceleration
-- altitude
-- vibrations
-- proximity
-- emergency conditions
+## Dashboard
 
-using:
-- MPU6050
-- BMP180
-- APDS9960
+A browser-based dashboard shows acceleration, altitude, temperature, live alerts and system status in real time, charted with Chart.js. It supports event logging for post-incident review and vibration-trend tracking for predictive maintenance.
 
-The project detects:
-- Free Fall
-- Sudden Stop
-- Door Obstruction
-- Irregular Vibrations
+## Tech stack
 
-A live monitoring dashboard is also developed for real-time analytics and predictive maintenance.
+ESP32, Arduino / C++, HTML, CSS, JavaScript, Chart.js. Sensors: MPU6050, BMP180, APDS9960, SSD1306 OLED.
 
----
+## Getting started
 
-# Demo / Examples
+Required Arduino libraries are Adafruit MPU6050, Adafruit BMP280, Adafruit SSD1306, Adafruit GFX and Wire.
 
-## Images
+Wire the MPU6050, BMP180 and APDS9960 to the MYOSA ESP32 over I2C. Open `vigillift.ino` in the Arduino IDE and install the libraries above. Set your Wi-Fi credentials in the sketch, then flash the ESP32 over USB-C. Open the OLED readout and the dashboard served by the node, then simulate elevator events to observe detection and logging.
 
-<p align="center">
+## Repository structure
 
-<img src="/assets/images/vigillift/setup.jpeg" width="700"><br>
-<i>Complete hardware setup</i>
 
-</p>
 
-<p align="center">
+## Repository structure
 
-<img src="/assets/images/vigillift/dashboard.png" width="700"><br>
-<i>Live monitoring dashboard</i>
+The repository contains `vigillift.ino` (the ESP32 firmware), `vigillift-demo.mp4` (a demonstration video), and `assets/images/vigillift/` (hardware and dashboard photos).
 
-</p>
+## Team
 
-<p align="center">
-
-<img src="/assets/images/vigillift/eventlog.png" width="700"><br>
-<i>Real-time event logging system</i>
-
-</p>
-
-<p align="center">
-
-<img src="/assets/images/vigillift/team.jpeg" width="700"><br>
-<i>Project development team</i>
-
-</p>
-
----
-
-## Videos
-
-<video controls width="100%">
-
-<source src="vigillift-demo.mp4" type="video/mp4">
-
-</video>
-
----
-
-# Features (Detailed)
-
-## Free Fall Detection
-
-Detects dangerous downward acceleration using MPU6050 sensor data.
-
-## Sudden Stop Detection
-
-Identifies abnormal braking or sudden elevator stopping conditions.
-
-## Door Obstruction Monitoring
-
-Uses APDS9960 proximity sensor to detect nearby obstacles.
-
-## Irregular Vibration Analysis
-
-Continuously analyzes vibration patterns for predictive maintenance.
-
-## Real-Time Monitoring Dashboard
-
-Displays:
-- acceleration
-- altitude
-- temperature
-- alerts
-- analytics
-- live system status
-
-in real time.
-
----
-
-# Usage Instructions
-
-1. Connect sensors to MYOSA ESP32.
-2. Upload Arduino code using Arduino IDE.
-3. Power using USB Type-C.
-4. Open OLED dashboard and live server.
-5. Simulate elevator emergency conditions.
-
----
-
-# Tech Stack
-
-- ESP32
-- Arduino IDE
-- HTML
-- CSS
-- JavaScript
-- Chart.js
-- MPU6050
-- BMP180
-- APDS9960
-- OLED Display
-
----
-
-# Requirements / Installation
-
-```bash
-Install Arduino Libraries:
-
-Adafruit MPU6050
-Adafruit BMP280
-Adafruit SSD1306
-Adafruit GFX
-Wire Library
-```
-
----
-
-# File Structure
-
-```text
-vigillift/
-│
-├── README.md
-├── vigillift-demo.mp4
-├── vigillift.ino
-│
-└── assets/
-    └── images/
-        └── vigillift/
-```
-
----
-
-# Contribution Notes
-
-Developed for the MYOSA 5.0 innovation event.
+Built by Mathews V Manoj, Jordan Noby Eralil, George Amal Renju and Deon Lukose Shince for MYOSA 5.0.
